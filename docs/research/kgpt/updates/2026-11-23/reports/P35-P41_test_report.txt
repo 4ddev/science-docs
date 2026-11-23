@@ -1,0 +1,17 @@
+test_P35_power_coboundary_identity (__main__.ResearchTests.test_P35_power_coboundary_identity) ... ok
+test_P35_telescoping_boundary_term (__main__.ResearchTests.test_P35_telescoping_boundary_term) ... ok
+test_P36_arbitrary_phases_are_pure_gauge_on_a_chain (__main__.ResearchTests.test_P36_arbitrary_phases_are_pure_gauge_on_a_chain) ... ok
+test_P36_diagonal_phase_conjugacy (__main__.ResearchTests.test_P36_diagonal_phase_conjugacy) ... ok
+test_P37_geometric_model_is_exactly_lossless (__main__.ResearchTests.test_P37_geometric_model_is_exactly_lossless) ... ok
+test_P37_geometry_yields_geometric_not_zeta (__main__.ResearchTests.test_P37_geometry_yields_geometric_not_zeta) ... ok
+test_P37_smooth_x_density_normalizes (__main__.ResearchTests.test_P37_smooth_x_density_normalizes) ... ok
+test_P38_arbitrary_spectra_produce_tails_and_lossless_sectors (__main__.ResearchTests.test_P38_arbitrary_spectra_produce_tails_and_lossless_sectors) ... ok
+test_P38_continuity_forces_geometric_weight_ratio (__main__.ResearchTests.test_P38_continuity_forces_geometric_weight_ratio) ... ok
+test_P39_phase_transport_uniformizes_each_sector (__main__.ResearchTests.test_P39_phase_transport_uniformizes_each_sector) ... ok
+test_P40_logarithmic_energy_requires_mult_tail (__main__.ResearchTests.test_P40_logarithmic_energy_requires_mult_tail) ... ok
+test_P41_arithmetic_square_phase_is_gauge_invariant (__main__.ResearchTests.test_P41_arithmetic_square_phase_is_gauge_invariant) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.017s
+
+OK
