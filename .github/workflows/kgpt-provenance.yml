@@ -1,0 +1,75 @@
+name: KGPT research provenance and independent timestamps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/kgpt/**'
+      - '.github/workflows/kgpt-provenance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  attest-kgpt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout published KGPT research
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify original May 2026 manuscript bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          pdf=research/kgpt/history/2026-05-03-v1.4/main.pdf
+          test -f "$pdf"
+          printf '%s  %s\n' \
+            'df916220550f79cd03403b97d41f72f090c47b430deefda2f08db64e49771b6b' \
+            "$pdf" | sha256sum --check --status -
+
+      - name: Build and verify reproducible research manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 research/kgpt/tools/create_provenance.py --output provenance
+          sha256sum --check provenance/SHA256SUMS
+
+      - name: Attest both original KGPT PDF and source digest manifest
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            research/kgpt/history/2026-05-03-v1.4/main.pdf
+            provenance/PROVENANCE.json
+
+      - name: Install OpenTimestamps client
+        run: python3 -m pip install --disable-pip-version-check opentimestamps-client==0.8.0
+
+      - name: Request OpenTimestamps receipts for PDF and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          ots stamp research/kgpt/history/2026-05-03-v1.4/main.pdf
+          ots stamp provenance/PROVENANCE.json
+          test -s research/kgpt/history/2026-05-03-v1.4/main.pdf.ots
+          test -s provenance/PROVENANCE.json.ots
+          echo 'OpenTimestamps proofs are pending until upgraded and verified against Bitcoin.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Store digests and pending timestamp receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kgpt-provenance-${{ github.sha }}
+          path: |
+            provenance/PROVENANCE.json
+            provenance/SHA256SUMS
+            research/kgpt/history/2026-05-03-v1.4/main.pdf.ots
+            provenance/PROVENANCE.json.ots
+          if-no-files-found: warn
+          retention-days: 90

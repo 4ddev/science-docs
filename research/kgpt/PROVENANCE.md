@@ -17,7 +17,7 @@ nor a later archive proves independently trusted historical priority.
 | Historical source audit and manuscript adjustment | 29 November 2026, 17:48:54 UTC+01:00 | Git commit 9da3c06c16ed6e8ef2092a168e54d8f07378fb78 | Preserves an additional internal revision |
 | Public science-docs initialization | 9 December 2026, 16:51:17 UTC | GitHub commit c5bdff94c85190d25ee3904c9eae01e559b00a2b | Actual public Git history starts in December 2026 |
 
-## Original source archive digest (original ZIP not copied into this public release)
+## Original KGPT source archive (historical PDF included; original ZIP optional)
 
 The byte-preserved [archival source manifest](history/2026-05-03-v1.4-archive-manifest.json) records the following for the inspected original file:
 
@@ -29,10 +29,13 @@ The byte-preserved [archival source manifest](history/2026-05-03-v1.4-archive-ma
 - Historical PDF metadata creation/modification: `2026-05-03T14:54:45Z`.
 - ZIP member timestamps are DOS timestamps without timezone metadata.
 
-The original ZIP is not released here, so independent public recomputation of
-these original hashes is not possible from this repository alone. The values
-are reproduced verbatim from the inspected archival manifest; do not interpret
-them as a timestamp authority or as proof of every scientific proposition.
+The **historical PDF** is now released at
+[history/2026-05-03-v1.4/main.pdf](history/2026-05-03-v1.4/main.pdf), byte-for-byte
+unchanged. Its SHA-256 can be recomputed publicly, and its embedded May 2026
+metadata is intact. The original ZIP and TeX source hashes remain archival
+manifest data until those exact originals are separately published. None of
+these dates or hashes proves independently certified historical priority or
+the scientific propositions contained in the manuscript.
 
 ## Current public source snapshot
 
