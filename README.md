@@ -7,7 +7,8 @@ manuscript, reproducibility tests, historical provenance and invitations for rev
 ## Research collections
 
 - **[KGPT: continuation, projection and spectral selection](research/kgpt/README.md)**
-  - [First manuscript (LaTeX)](research/kgpt/papers/2026-11-29-continuation-projection/main.tex)
+  - [Original KGPT v1.4 (3 May 2026, complete 29-page PDF)](research/kgpt/history/2026-05-03-v1.4/main.pdf)
+  - [First mathematical follow-up paper (LaTeX)](research/kgpt/papers/2026-11-29-continuation-projection/main.tex)
   - [Model checks](research/kgpt/papers/2026-11-29-continuation-projection/test_model.py)
   - [Historical research chronology and checksums](research/kgpt/PROVENANCE.md)
   - [Precisely scoped proof status](research/kgpt/PROOF_STATUS.md)

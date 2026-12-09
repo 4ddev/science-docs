@@ -1,9 +1,11 @@
 # KGPT - open mathematical research corpus
 
 This is a selected public release of model-specific mathematical research from
-the KGPT programme. The original working manuscript from May 2026 is a
-historical context document, not a confirmed physical theory or a proof of the
-separate November results. Original ZIP bytes are not included in this release.
+the KGPT programme. The full original KGPT v1.4 working manuscript from 3 May 2026 is now
+published **unchanged** as a 29-page PDF: [original KGPT v1.4](history/2026-05-03-v1.4/main.pdf).
+It is an archival research draft, not a confirmed physical theory or a proof
+of the separate November results. The original source ZIP is only published
+if supplied separately and verified against its archival checksum.
 
 ## Starting points
 

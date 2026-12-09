@@ -12,6 +12,7 @@ kernel certifications.
 | Continuous strictly positive microscopic density with exact closure implies geometric cell weights | The model's regularity and exact-closure assumptions | Conditional rigidity theorem in the paper; not a universal theorem about geometry or matter |
 | Wide range of spectra may be realized by selecting microscopic measures | Specified interval and sector structure | Constructive inverse-model result, highlighting non-uniqueness; selecting a physical measure remains an open question |
 | Strict arithmetic covariance yields logarithmic energy and multiplicative phase classification (P42-P45) | Independently specified shift and multiplication isometries | Conditional algebraic results; related known number-theoretic operator algebras and prior art must be compared |
+| Original KGPT working manuscript v1.4 (3 May 2026) | Full eight-axiom historical research framework | Public in unchanged PDF form; hypotheses, interpretations and open proof obligations; see history/2026-05-03-v1.4/PROOF_NOTES.md |
 | Emergence of physical spacetime, GR, Born rule, gauge QFT or mass gap | Full historical KGPT ambition | Not established by any of the listed finite/interval model claims |
 | RH, GRH, abc, Vojta and other open-problem implications | Broader arithmetic conjectures | No claim, no proof and no verified reduction in this release |
 
