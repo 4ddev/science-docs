@@ -1,0 +1,21 @@
+name: KGPT research checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-model-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python version
+        run: python3 --version
+      - name: Original standalone manuscript regression tests
+        run: python3 research/kgpt/papers/2026-11-29-continuation-projection/test_model.py
+      - name: Cycle generator checks
+        run: python3 research/kgpt/tests/cyclic_generators.py
+      - name: Arithmetic phase checks
+        run: python3 research/kgpt/tests/test_phase_classification_p42_p45.py
+      - name: Validate public research snapshot metadata
+        run: python3 research/kgpt/verify_snapshot.py

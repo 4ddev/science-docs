@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hobs}{\mathcal H_{\rm obs}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\title{Continuation, Projection and Spectral Selection in KGPT\\
+\large Exact closure, rigidity and multi-step obstructions in a generator model}
+\author{Kevin Heim}
+\date{29 November 2026 --- preprint candidate}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate an explicit generator--projection model motivated by the
+KGPT research programme. A nested-image partition of the interval map
+$T(x)=x/(1+x)$ defines observable sectors, while a normalized transfer
+isometry represents continuation. We characterize exact observable
+closure in terms of conditional cell densities and derive exact
+operator-norm leakage and compression formulas at every finite
+iteration. Small one-step leakage does not guarantee long-time
+closure. Under exact closure, a continuous strictly positive
+microscopic density forces geometric sector weights and a linear
+tail-information spectrum. Conversely any strictly increasing
+divergent spectrum beginning at zero admits a smooth nonnegative
+density realization with exact closure. Multiplicative energy
+covariance selects a logarithmic spectrum only under additional
+monotonicity and arithmetic assumptions. We classify phase freedom
+in an associated shift--multiplication representation and identify
+an explicit obstruction to strict covariance. These results
+concern a specified mathematical model, not a derivation of
+Lorentzian spacetime, quantum field theory or gravitation.
+We discuss independent proof obligations for relating such
+models to recent null-cone quantization.
+\end{abstract}
+\noindent\textbf{Keywords:} coarse-graining; transfer isometry;
+conditional expectation; spectral rigidity; arithmetic covariance.
+
+\section{Scope}
+The recovered May 3, 2026 working manuscript, version 1.4
+\cite{kgptmay}, explicitly states the six-component framework
+\[
+ (X,\mathfrak P_X,T,\tau,S_X,\mathcal T_X).
+\]
+Its eight chapter-4 axioms concern generator continuation,
+complex transition amplitudes, projected observables, admissible
+maps, projected distance, nonsingularity, measurement refinement
+and fibre symmetry. Its original gravity chapter proposes an
+intertwining of generator and spacetime transports and a
+conditional Einstein--Hilbert limit. These are historical
+research targets, not established emergence theorems.
+The supplied source and PDF title page identify the version
+and date; internal timestamps are not a certified historical
+timestamp. In particular the May claim of unique signed digit
+codes needs a zero-sign convention, closed prefix intervals
+are not disjoint cells, and a plain endomorphism trace of
+Lorentz-algebra curvature cannot generally be identified with
+the Ricci scalar. These issues are retained in a separate source
+audit, without altering the historical manuscript.
+
+The restricted model in this paper instead uses the auxiliary tuple
+\[
+ \mathfrak K=(X,T,\Pi,S_X,\mu_X).
+\]
+The symbols denote a configuration space, continuation, observable
+map, action candidate and measure. No physical action is assumed
+to exist, and this tuple by itself does not define a spacetime.
+We focus on a single completely specified test model, and keep
+assumptions, consequences and physical targets separate.
+
+The shift, conditional expectation and free-monoid constructions
+used here are standard. Zeta partition functions were developed
+in the Bost--Connes system \cite{bostconnes}, and affine-semigroup
+representations and their equilibrium states are studied in
+\cite{lacaraeburn,lacaschulz}. We do not claim novelty for these
+constructions. Our focus is their combination with a particular
+microscopic continuation and the resulting compatibility,
+nonselection and long-time coarse-graining tests. A priority
+claim for the specific lemmas below is not made.
+
+\section{The continuation model}
+\begin{proposition}[Descent]
+For a surjection $\Pi:X\to Y$ and $T:X\to X$, a unique map
+$R:Y\to Y$ with $R\Pi=\Pi T$ exists precisely when
+$\Pi(x)=\Pi(y)$ implies $\Pi(Tx)=\Pi(Ty)$.
+\end{proposition}
+\begin{proof}
+Necessity follows by applying $R$. Conversely, define
+$R(\Pi(x))=\Pi(Tx)$; the hypothesis makes this independent
+of the representative and surjectivity gives uniqueness.
+\end{proof}
+This set-theoretic statement does not establish continuity,
+measurability in arbitrary spaces, or metric reconstruction.
+
+Take $X=(0,1)$, $T(x)=x/(1+x)$, and $u=x^{-1}-1>0$.
+Then $T^kx=x/(1+kx)$ and $u(Tx)=u(x)+1$.
+The nested images $R_n=T^{n-1}(X)=(0,1/n)$ yield the intrinsic
+birth partition
+\[
+ W_n=R_n\setminus R_{n+1}=[1/(n+1),1/n),\qquad n\ge1.
+\]
+The map $N_T(x)=\lceil 1/x\rceil-1$ equals $n$ on $W_n$.
+It is the unique integer label satisfying $N_T=1$ on $W_1$
+and $N_T(Tx)=N_T(x)+1$, because every point has a unique
+representation $T^{n-1}w$ with $w\in W_1$.
+The older convention $\lfloor1/x\rfloor$ differs on reciprocal
+integer boundaries; they agree almost everywhere for the
+absolutely continuous measures studied here.
+
+\begin{proposition}[Invariant-measure obstruction]
+The only positive Borel measure on $X$ invariant under $T$ is zero.
+\end{proposition}
+\begin{proof}
+If $T_*\mu=\mu$, then $\mu(X\setminus T^kX)=0$ for every $k$,
+because the inverse image of that complement under $T^k$ is
+empty. These complements cover $X$.
+\end{proof}
+Thus the probability measures below are not invariant measures.
+
+Let $\mu$ be an absolutely continuous probability measure
+with all cell weights $w_n=\mu(W_n)>0$. In the coordinates
+$u=n-1+t$, $0<t<1$, write $d\mu=w_n q_n(t)\,dt$, where
+$q_n>0$ almost everywhere and $\int_0^1q_n(t)\,dt=1$.
+Boundaries have measure zero. On $\mathcal H=L^2(X,\mu)$ define
+\[
+ Je_n=\frac{\mathbf1_{W_n}}{\sqrt{w_n}},\qquad
+ J:\ell^2(\N_{\ge1})\to\mathcal H.
+\]
+Disjointness gives an isometry onto
+$\Hobs=L^2(X,\sigma(N_T),\mu)$. Its range projection is
+conditional expectation:
+\[
+ Pf=JJ^*f=\sum_{n\ge1}\frac{\mathbf1_{W_n}}{w_n}
+                  \int_{W_n}f\,d\mu .
+\]
+The sum converges in $L^2$. The choice of this observable
+algebra is a model assumption, not a physical derivation.
+
+\section{Exact leakage at arbitrary iteration}
+The unitary coordinate map to the direct sum of unweighted
+cell spaces is
+\[
+ (Wf)_n(t)=\sqrt{w_nq_n(t)}\,f((n+t)^{-1}).
+\]
+Define the normalized forward transfer $U=W^*VW$, where
+$(Vg)_1=0$ and $(Vg)_{n+1}=g_n$. It is an isometry,
+not a unitary; its ranges satisfy
+$\bigcap_{k\ge0}\ran U^k=\{0\}$. This is the standard
+unilateral shift with fibre multiplicity $L^2(0,1)$ in
+the unweighted coordinates, not ordinary Koopman composition.
+Define $C=J^*UJ$ and affinities
+\[
+ c_{n,k}=\int_0^1\sqrt{q_n(t)q_{n+k}(t)}\,dt,\quad c_n=c_{n,1}.
+\]
+Cauchy--Schwarz gives $0<c_{n,k}\le1$.
+
+\begin{theorem}[Closure and multi-step leakage]\label{thm:closure}
+For each integer $k\ge1$,
+\begin{align}
+ J^*U^kJe_n&=c_{n,k}e_{n+k},\\
+ \|(I-P)U^kP\|^2&=\sup_{n\ge1}(1-c_{n,k}^2),\label{eq:leak}\\
+ C^ke_n&=\left(\prod_{j=0}^{k-1}c_{n+j}\right)e_{n+k}.
+\end{align}
+Consequently $U\Hobs\subseteq\Hobs$ if and only if all $q_n$
+agree almost everywhere. In that case $C$ is the unweighted
+shift. In general, writing $\delta=\|(I-P)UP\|$,
+\[
+ \|J^*U^kJ-C^k\|\le\min\{1,(k-1)\delta\}.
+\]
+\end{theorem}
+\begin{proof}
+$WJe_n$ has the single nonzero component $\sqrt{q_n}$
+in cell $n$. After translation by $k$ cells, its projection
+onto $WJe_{n+k}$ has coefficient $c_{n,k}$.
+The orthogonal residual has squared norm $1-c_{n,k}^2$.
+Residuals corresponding to different $n$ have disjoint
+supports, hence the operator norm formula.
+The product formula follows by iterating the weighted shift.
+For $k=1$, equality in Cauchy--Schwarz gives the closure
+criterion.
+
+Put $D_k=U^kJ-JC^k$ and $D_0=0$.
+Then $D_k=UD_{k-1}+(UJ-JC)C^{k-1}$.
+Since $\|C\|\le1$ and $\|UJ-JC\|=\delta$, induction gives
+$\|D_k\|\le k\delta$. Also $J^*(UJ-JC)=0$, so applying
+$J^*$ to the recursion bounds $\|J^*D_k\|$ by
+$(k-1)\delta$. The two compressed operators are weighted
+$k$-step shifts with weights in $[0,1]$; their difference
+has norm at most one.
+\end{proof}
+
+The normalized squared Hellinger distance is
+$h^2(q,r)=1-\int\sqrt{qr}$. The squared one-cell
+leakage is thus $2h^2-h^4$.
+Direct and repeated compression need not coincide:
+$q_1=q_3\ne q_2$ gives $c_{1,2}=1$ but $c_1c_2=c_1^2<1$.
+This separates loss caused by intermediate projection
+from direct endpoint comparison.
+
+\begin{proposition}[Small local leakage is insufficient]
+\label{prop:longtime}
+There exist models with $\delta$ arbitrarily small but with
+$\|(I-P)U^kP\|\ge 1/\sqrt 2$ at a suitable iteration $k$.
+For these examples the norm difference between direct and
+repeated compression is bounded away from zero as
+$\delta\to0$.
+\end{proposition}
+\begin{proof}
+Let $a,b$ be the normalized indicators of the left and right
+halves of $(0,1)$, respectively. For an integer $L\ge1$ put
+$\theta_n=\pi/8+(\pi/4)\min\{(n-1)/L,1\}$ and
+$\sqrt{q_n}=\cos\theta_n\,a+\sin\theta_n\,b$.
+These are positive almost everywhere and normalized. Any
+positive summable weights totaling one can be used.
+Then $c_{n,k}=\cos(\theta_{n+k}-\theta_n)$.
+The largest neighboring angle increment is $\pi/(4L)$,
+so $\delta=\sin(\pi/(4L))\to0$.
+At $n=1,k=L$ the direct affinity equals $1/\sqrt2$,
+while the repeated compression coefficient equals
+$\cos^L(\pi/(4L))\to1$. Equation~\eqref{eq:leak}
+gives the leakage bound. The operator norm difference
+has limit inferior at least $1-1/\sqrt2$.
+\end{proof}
+The example permits an arbitrarily long apparent regime of
+local closure with substantial accumulated disagreement.
+It does not prove that such leakage occurs in a physical system.
+
+\section{Tail masses and spectral selection}
+Define
+\[
+ A_n=\mu(R_n)=\sum_{j\ge n}w_j,\qquad
+ E_n=-\kappa\log A_n,\qquad \kappa>0 .
+\]
+The sets $R_n$ are images, not probabilities of random
+trajectory survival. The energy is a candidate information
+functional; identifying it with a physical Hamiltonian
+or action requires an independent principle.
+Here $A_1=1$, $A_n$ strictly decreases to zero and
+$E_n$ strictly increases to infinity.
+
+\begin{theorem}[Positive-continuity rigidity]\label{thm:rigid}
+If the density $\rho_x=d\mu/dx$ has a continuous strictly
+positive representative on $X$ and exact observable
+closure holds, then for some $0<r<1$,
+\[
+ w_n=(1-r)r^{n-1},\quad A_n=r^{n-1},\quad
+ E_n=\kappa(-\log r)(n-1).
+\]
+In particular a nontrivial logarithmic spectrum $E_n=b\log n$
+with $b>0$ is impossible under these hypotheses.
+\end{theorem}
+\begin{proof}
+Closure gives a common $q$ by Theorem~\ref{thm:closure}.
+The density in $u$ is $m(u)=\rho_x((1+u)^{-1})/(1+u)^2$,
+continuous and strictly positive. Each cell has
+$m(n-1+t)=w_nq(t)$ almost everywhere. Continuity supplies
+a common continuous representative on $(0,1)$;
+an interior cell with both endpoints in $(0,\infty)$
+gives positive finite limits $q(0+),q(1-)$.
+At each positive integer boundary,
+$w_nq(1-)=w_{n+1}q(0+)$. The ratio $r=w_{n+1}/w_n$
+is constant and positive, and summability requires $r<1$.
+Normalization yields the formulas. The linear energy has
+$E_4=3E_2$ with $E_2>0$, unlike logarithmic energy.
+\end{proof}
+The hypotheses are consistent: $d\mu=\lambda e^{-\lambda u}du$
+with $\lambda>0$ yields $r=e^{-\lambda}$ and a common
+conditional density proportional to $e^{-\lambda t}$.
+
+\begin{theorem}[Inverse spectrum with smooth densities]
+\label{thm:smooth}
+For any strictly increasing real sequence $(E_n)_{n\ge1}$
+with $E_1=0$ and $E_n\to+\infty$, there exists a probability
+measure realizing $E_n=-\kappa\log A_n$ and exact closure.
+Its $x$-density can be chosen smooth and nonnegative on $X$,
+strictly positive away from reciprocal-integer cell boundaries.
+\end{theorem}
+\begin{proof}
+Set $A_n=e^{-E_n/\kappa}$ and $w_n=A_n-A_{n+1}>0$.
+Choose the normalized common density
+$q(t)=Z^{-1}\exp[-1/(t(1-t))]$ for $0<t<1$,
+where $Z$ normalizes the integral. Set $d\mu=w_nq(t)dt$
+in cell $n$. Telescoping proves normalization and the
+tail formula. Closure follows from Theorem~\ref{thm:closure}.
+The extension of $q$ by zero at both endpoints has all
+derivatives zero there, so the pieces paste smoothly
+across each positive integer $u$. The change of coordinates
+back to $x$ is a diffeomorphism on the open interval.
+No endpoint regularity at $x=0$ is asserted.
+\end{proof}
+Hence strict positivity at the interior boundaries in the
+rigidity theorem is essential; almost-everywhere positivity
+and smoothness alone do not select a spectrum. Even for
+fixed weights a common positive conditional density $q$
+can be reparameterized by $t\mapsto\int_0^t q(s)ds$.
+This map commutes with continuation and preserves the cell
+algebra, sending the conditional measure to Lebesgue measure.
+Its physical status depends on which other observables and
+geometric data are fixed.
+
+\begin{proposition}[Conditional boundary selection]
+Assume exact closure, $A_n=n^{-\alpha}$ for $\alpha>0$,
+and a density representative with finite strictly positive
+limit $\rho_x(x)\to L$ as $x\to0+$. Then
+$\alpha=1$, $q=1$ almost everywhere and $L=1$.
+\end{proposition}
+\begin{proof}
+$w_n=n^{-\alpha}-(n+1)^{-\alpha}\sim\alpha n^{-1-\alpha}$.
+For almost every fixed $t$, the identity
+$\rho_x((n+t)^{-1})=w_n q(t)(n+t)^2$ holds for all $n$.
+Its asymptotic value is $\alpha q(t)n^{1-\alpha}$,
+forcing $\alpha=1$ and then $q(t)=L$. Normalization of
+$q$ yields $L=1$. Conversely these choices yield the
+stated limit for the corresponding density.
+\end{proof}
+The selected density is generally discontinuous at interior
+cell boundaries. The regularity at the omitted endpoint is
+an independent, coordinate-dependent assumption.
+
+\section{Arithmetic and phase selection}
+The endomorphisms of the free monogenic monoid
+$\{T^k:k\ge0\}$ form the semiring $(\N_0,+,\times)$:
+an endomorphism is specified by $T\mapsto T^m$ and acts
+as $T^k\mapsto T^{mk}$. Pointwise monoid multiplication
+adds indices, and composition multiplies them. Nonzero
+nonunit multiplicative atoms correspond to primes.
+This standard algebra does not derive a new prime
+distribution. On the observable space, define the
+isometries $Se_n=e_{n+1}$ and $M_me_n=e_{mn}$.
+They obey $M_mM_l=M_{ml}$ and $M_mS=S^mM_m$.
+Such arithmetic representation is extra structure relative
+to the transfer model; see \cite{lacaraeburn,lacaschulz}.
+
+\begin{proposition}[Microscopic lift obstruction]
+For $m\ge2$ there is no continuous map $F:X\to X$
+with $N_T(Fx)=mN_T(x)$ for all $x$. Nor is there a
+measure-preserving measurable map with that identity
+almost everywhere.
+\end{proposition}
+\begin{proof}
+In $u$ coordinates, values of the transformed coordinate
+on $0<u<1$ must lie in the closure $[m-1,m]$, while
+values on $1<u<2$ must lie in $[2m-1,2m]$. Their
+closures are disjoint for $m\ge2$, contradicting continuity
+at $u=1$. For the measure-preserving claim the target
+cell $W_1$ has positive measure but its inverse image is
+null by the required identity.
+\end{proof}
+The obstruction concerns point maps on $X$, not the
+isometries on the observable Hilbert space.
+
+\begin{theorem}[Logarithmic energy]\label{thm:log}
+Let $H e_n=E_ne_n$ with real, nondecreasing $E_n$,
+$E_1=0$. Suppose that on the finite-support core,
+$[H,M_m]=\epsilon_m M_m$ for every $m\ge1$.
+Then $E_n=b\log n$ and $\epsilon_m=b\log m$ for
+some $b\ge0$. If the sequence diverges then $b>0$.
+\end{theorem}
+\begin{proof}
+The commutator gives $E_{mn}-E_n=\epsilon_m$,
+and $n=1$ gives complete additivity.
+For $n\ge2$, $k\ge1$ put
+$a_k=\lfloor k\log n/\log 2\rfloor$. Monotonicity and
+$2^{a_k}\le n^k<2^{a_k+1}$ imply
+$a_kE_2\le kE_n\le(a_k+1)E_2$.
+Division by $k$ and passage to the limit prove the result.
+\end{proof}
+Without monotonicity, the integer valuation $E_n=v_2(n)$
+is a counterexample. Theorem~\ref{thm:rigid} therefore
+rules out simultaneous positive continuity, exact closure
+and nontrivial arithmetic covariance of this tail energy.
+For the logarithmic diagonal Hamiltonian the counting trace
+is $\Tr(e^{-\beta H})=\zeta(\beta b)$ for $\beta b>1$,
+a familiar construction \cite{bostconnes}. It is not the
+normalized probability moment $\int_X N_T^{-s}d\mu\le1$
+for real $s>0$, nor the trace on the entire microscopic
+Hilbert space, whose cells have infinite multiplicity.
+This identity says nothing about zeros of the analytic
+continuation. The separate formal verification of RH
+reported in November 2026 \cite{leanrh} is not a result
+of this model.
+
+\begin{theorem}[Phase classification]\label{thm:phase}
+Let $S_\alpha e_n=\alpha_n e_{n+1}$ and
+$M_me_n=\beta_m(n)e_{mn}$ with unit-modulus phases.
+Assume $M_1=I$, $M_mM_l=M_{ml}$ and
+$M_mS_\alpha=S_\alpha^mM_m$.
+A simultaneous diagonal unitary conjugacy reduces the
+system to
+\[
+ Se_n=e_{n+1},\qquad M_me_n=\chi(m)e_{mn},
+\]
+where $\chi$ is a completely multiplicative unit-circle
+character, unique under simultaneous diagonal conjugacy.
+If in addition $M_me_1=S_\alpha^{m-1}e_1$ for all $m$,
+then $\chi=1$.
+\end{theorem}
+\begin{proof}
+Choose $d_1=1$, $d_{n+1}=d_n/\alpha_n$ and $De_n=d_ne_n$.
+The conjugated shift has no phases. Strict covariance
+then gives $\beta'_m(n+1)=\beta'_m(n)$.
+The monoid relation yields complete multiplicativity.
+A diagonal unitary preserving the unweighted shift has
+constant diagonal, proving uniqueness. The anchor equation
+after conjugation gives $\chi(m)=1$.
+\end{proof}
+Dropping strict covariance, take the unweighted $S$ and
+$M_me_n=\exp[i\lambda(m^2-1)n^2]e_{mn}$.
+The monoid relation still follows from
+$(l^2-1)+(m^2-1)l^2=(ml)^2-1$.
+But the ratio of phases along the two paths $M_mS$ and
+$S^mM_m$ is
+\[
+ \exp[i\lambda(m^2-1)(2n+1)].
+\]
+A common diagonal rephasing cancels from the ratio because
+the paths have identical endpoints. This is an algebraic
+obstruction to strict covariance. No physical gauge group
+or CP-odd observable is inferred.
+
+\section{Physical targets and independent gates}
+The finite KGPT prototype studies local parity constraints.
+For three data qubits $g,f,m$, $Q=Z_gZ_fZ_m$ has
+$Q^*=Q$, $Q^2=I$, so $(I+Q)/2$ is a rank-four
+orthogonal projector on the eight-dimensional data space.
+Adding a record qubit doubles the rank. Two data-bit
+flips commute with $Q$, while a single data-bit flip
+anticommutes. These are finite algebraic checks, not a
+derivation of physical gauge symmetry or a full recovery code.
+For finite-dimensional $A,B$ and $\hbar\ne0$,
+$[A,B]=i\hbar I$ is impossible by taking the trace.
+In fact $\|[A,B]-i\hbar I\|\ge|\hbar|$ by
+$|\Tr D|\le d\|D\|$ in dimension $d$. Consequently
+finite canonical approximants cannot converge to the full
+identity in this operator norm. A restricted common core
+or suitable Weyl formulation must be specified instead.
+
+\paragraph{Geometry.}
+A continuation order alone does not select $3+1$
+dimensions, Lorentz signature or the metric scale.
+Causal-set theory illustrates the need for independent
+order, volume and continuum-approximation conditions
+\cite{surya}. Our one-dimensional model supplies none of
+the required manifold or gravitational reconstruction theorems.
+
+\paragraph{Null-cone quantization.}
+Chandrasekaran's proposal \cite{chandra}, especially
+Sections 3--6 and Appendices A--D, starts with classical
+four-dimensional vacuum gravity, solves null constraints,
+and promotes reduced Poisson brackets to quantum
+commutators. Its claimed one-loop backreaction (Eq.~6.13)
+is a target only after independent construction of KGPT
+geometry and quantum observables. A possible future test is
+a map $\Phi:\mathcal P_{\rm K}\to\mathcal P_{\rm null}$
+between independently defined reduced phase spaces with
+\[
+ \Phi^*\Omega_{\rm null}=\Omega_{\rm K}.
+\]
+Neither the domain nor such a map is presently constructed.
+Symplectic matching alone would not establish equality of
+dynamics; one must also match Hamiltonians, observables,
+boundary conditions and gauge symmetry.
+The dressing-time construction of Freidel and Kirklin
+\cite{freidelkirklin} is a relevant reference for covariance
+and renormalization. An unrefereed November 2026 candidate
+\cite{uvclock} reports clock-domain obstructions in a
+particular linearized Fock realization; this does not exclude
+other quantizations. Oppenheim's public commentary
+\cite{oppenheim} challenges diffeomorphism invariance,
+finite-trace arguments and the claimed classical limit.
+We do not adjudicate these external proofs; the objections
+motivate independent regularization, operator-domain and
+constraint-closure tests. We do not identify the interval
+coordinate with a null affine parameter.
+
+\paragraph{Gauge fields and reconstruction.}
+The November pure Yang--Mills assessment \cite{ym}
+reports a four-dimensional scaling-limit existence result,
+not uniqueness or a mass gap. The construction of a local
+gauge action, positive correlators, refinement maps and
+controlled continuum limits remains independent of our
+finite algebra. Reflection positivity alone is insufficient
+for reconstruction; the full appropriate
+Osterwalder--Schrader hypotheses must be checked.
+The operator-algebraic counterexamples in OpenAI Math
+family 293 \cite{rotation} likewise warn against universal
+invariant-projection claims for weighted rotations.
+Their operator projections are not automatically the
+configuration map $\Pi$ of this programme.
+
+\section{Conclusion}
+The model admits exact reduction and explicit multi-step
+leakage formulas. The smoothness and positivity results
+isolate a sharp incompatibility and a constructive
+nonselection phenomenon. Arithmetic covariance and phase
+classification provide further conditional tests, but
+do not fix the microscopic physical law. These conclusions
+supply mathematical constraints for a future generator
+theory, not evidence that the proposed generator describes
+nature. The continuum and empirical bridges are open.
+
+\paragraph{Reproducibility.}
+The accompanying standard-library Python checks reproduce
+finite numerical and exact-rational instances and
+counterexamples. They do not substitute for the analytical
+proofs or independent review. This preprint candidate
+contains selected model results, not a complete
+historical research archive. No priority date is asserted.
+
+\paragraph{AI assistance.}
+This manuscript and its mathematical arguments were developed
+with AI-assisted discussion and drafting using ChatGPT.
+Author approval, independent mathematical review and rights
+clearance are required before submission; no AI tool is
+listed as an author.
+
+\begin{thebibliography}{99}
+\bibitem{kgptmay} K. Heim, with ChatGPT assistance,
+\emph{Sein ist Fortsetzung: Kanonische Generator-Projektions-Theorie
+(KGPT)}, working manuscript v1.4, internally dated 3 May 2026,
+29 pp., unpublished original source supplied by the author
+on 29 November 2026. Historical author line: Kevin Heim / ChatGPT.
+Source archival verification recorded separately; external access
+subject to author and rights clearance.
+\bibitem{bostconnes} J.-B. Bost and A. Connes,
+Hecke algebras, type III factors and phase transitions
+with spontaneous symmetry breaking in number theory,
+\emph{Selecta Math. (N.S.)} 1 (1995), 411--457.
+\url{https://archives.ihes.fr/document/M_95_38.pdf}
+\bibitem{lacaraeburn} M. Laca and I. Raeburn,
+Phase transition on the Toeplitz algebra of the affine
+semigroup over the natural numbers,
+\emph{Adv. Math.} 225 (2010), 643--688.
+\url{https://arxiv.org/abs/0907.3760}
+\bibitem{lacaschulz} M. Laca and T. Schulz,
+Supercritical phase transition on the Toeplitz algebra of
+$\mathbb N^\times\ltimes\mathbb Z$,
+\emph{J. Noncommut. Geom.}, online first (2026).
+\url{https://doi.org/10.4171/JNCG/692}
+\bibitem{leanrh} Lean FRO and Mathlib Initiative,
+Lean verification of the Riemann Hypothesis, 21 November 2026.
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}
+\bibitem{surya} S. Surya, The causal set approach to quantum
+gravity, \emph{Living Rev. Relativ.} 22, 5 (2019).
+\url{https://doi.org/10.1007/s41114-019-0023-1}
+\bibitem{chandra} V. Chandrasekaran, An algebraic quantization
+of gravity from the null cone, preprint, 25 November 2026.
+\url{https://arxiv.org/abs/2611.34924v1}
+\bibitem{freidelkirklin} L. Freidel and J. Kirklin,
+Gravitational null rays: covariant quantization and the dressing time,
+\emph{JHEP} 08 (2026), 130.
+\url{https://doi.org/10.1007/JHEP08(2026)130}
+\bibitem{uvclock} Anonymous, Ultraviolet obstructions to
+gravitational clocks in null-cone quantum gravity,
+unrefereed candidate v0.1.0-candidate, 26 November 2026.
+\url{https://zenodo.org/records/24563185}
+\bibitem{oppenheim} J. Oppenheim, Has AI come for quantum
+gravity? Public commentary, 26 November 2026.
+\url{https://superposer.substack.com/p/has-ai-come-for-quantum-gravity}
+\bibitem{ym} Yang--Mills group, Pure Yang--Mills results and
+verification, assessment of 10 November, register updated
+25 November 2026. \url{https://github.com/yang-mills-group/YM}
+\bibitem{rotation} OpenAI Math, family 293,
+formalization scope and counterexamples, accessed
+29 November 2026.
+\url{https://github.com/openai/math/blob/main/lean/docs/293.md}
+\end{thebibliography}
+\end{document}

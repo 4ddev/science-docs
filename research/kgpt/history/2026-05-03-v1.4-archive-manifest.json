@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "source": "User-uploaded kgpt_latex_project.zip; inspected 2026-11-29",
+  "status": "ORIGINAL_BYTES_INSPECTED_IN_CHAT_REPOSITORY_BINARY_PENDING",
+  "archive_filename": "kgpt_latex_project.zip",
+  "archive_bytes": 381065,
+  "archive_sha256": "aa95f01e858d2448bc568f0d6584e9575b4abe6db6c1ae444b68ddbf05f4e3fd",
+  "zip_crc_ok": true,
+  "title": "Sein ist Fortsetzung — Kanonische Generator-Projektions-Theorie (KGPT)",
+  "version": "1.4",
+  "original_author_line": "Arbeitsfassung aus dem Dialog / Kevin Heim / ChatGPT",
+  "title_page_date": "2026-05-03",
+  "pdf_creation_and_modification_metadata_utc": "2026-05-03T14:54:45Z",
+  "pdf_pages": 29,
+  "source_lines": 489,
+  "zip_member_time_zone": "ZIP DOS timestamps are timezone-unspecified; PDF metadata separately reports UTC",
+  "provenance_limit": "Internal timestamps, PDF title, source and log are mutually consistent; not an independently trusted timestamp or authenticated complete original conversation history. Current SHA256 authenticates the supplied bytes, not a historical creation date.",
+  "members": [
+    {
+      "path": "kgpt_latex_project/main.tex",
+      "bytes": 26544,
+      "sha256": "b1a7fb2f1d8e7f5abf519d8f059bba99b3116c6f8efde89825a7081e05073409",
+      "zip_timestamp": "2026-05-03T14:54:42"
+    },
+    {
+      "path": "kgpt_latex_project/references.bib",
+      "bytes": 3944,
+      "sha256": "d9d73442374fdce508f6302b99fb6da260fbcf230f77987dfce01ae1bff9b2b8",
+      "zip_timestamp": "2026-05-03T14:53:36"
+    },
+    {
+      "path": "kgpt_latex_project/README.md",
+      "bytes": 762,
+      "sha256": "f9a7672fb0387a0243d91029293952bfbe3267d9e388b458380c06bd93afeb1d",
+      "zip_timestamp": "2026-05-03T14:53:36"
+    },
+    {
+      "path": "kgpt_latex_project/build.sh",
+      "bytes": 113,
+      "sha256": "7b65c1434e77f50ad303aaf0bf4bc1ab0889097687e4f62f0e3ed4c90239e8b3",
+      "zip_timestamp": "2026-05-03T14:54:24"
+    },
+    {
+      "path": "kgpt_latex_project/main.log",
+      "bytes": 41092,
+      "sha256": "c8b7d4aea9e6198afc3c569cabf9aa4682201ffe9619ea09d484d818c4e44da0",
+      "zip_timestamp": "2026-05-03T14:54:48"
+    },
+    {
+      "path": "kgpt_latex_project/main.idx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_timestamp": "2026-05-03T14:53:44"
+    },
+    {
+      "path": "kgpt_latex_project/main.aux",
+      "bytes": 9420,
+      "sha256": "788049516ea5d467f253b8783ff1657a2250ddca8c613ec2b48335493ff26618",
+      "zip_timestamp": "2026-05-03T14:54:48"
+    },
+    {
+      "path": "kgpt_latex_project/main.out",
+      "bytes": 10850,
+      "sha256": "2de648fa51fc7b0b943c25c92ff24facae2d9fcd596b8c86b398a776ad294125",
+      "zip_timestamp": "2026-05-03T14:54:48"
+    },
+    {
+      "path": "kgpt_latex_project/main.pdf",
+      "bytes": 359310,
+      "sha256": "df916220550f79cd03403b97d41f72f090c47b430deefda2f08db64e49771b6b",
+      "zip_timestamp": "2026-05-03T14:54:48"
+    },
+    {
+      "path": "kgpt_latex_project/main.toc",
+      "bytes": 5065,
+      "sha256": "72dd501aac9e3b3ad17558cdebbd93dac4aa8b403734938e0c92e0a36933abf1",
+      "zip_timestamp": "2026-05-03T14:54:48"
+    }
+  ],
+  "directories": [
+    "kgpt_latex_project/",
+    "kgpt_latex_project/chapters/",
+    "kgpt_latex_project/figures/",
+    "kgpt_latex_project/build/"
+  ]
+}

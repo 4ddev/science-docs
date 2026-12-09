@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "public_snapshot_created_utc": "2026-12-09T16:58:00.197615+00:00",
+  "source_kind": "authenticated private Git checkout; strict file whitelist",
+  "source_commit_sha": "f95232bb70a9deb5be2df373366603f50441f491",
+  "source_commit_author_date": "2026-12-08T19:00:41+01:00",
+  "source_commit_committer_date": "2026-12-08T19:00:41+01:00",
+  "note": "Source document research dates may predate this commit. This is not proof of independent public priority.",
+  "files": [
+    {
+      "public_path": "research/kgpt/papers/2026-11-29-continuation-projection/main.tex",
+      "sha256": "c6876c834876516d8a73fe0d297f53c81aad8e8d689b783c5757e30f7fe42d10",
+      "bytes": 25374
+    },
+    {
+      "public_path": "research/kgpt/papers/2026-11-29-continuation-projection/test_model.py",
+      "sha256": "165ab5e40f7a771ec4d752cae31dd7413617b1f2d782f7879277e41e5e50d063",
+      "bytes": 3576
+    },
+    {
+      "public_path": "research/kgpt/notes/2026-11-22-cyclic-primes.md",
+      "sha256": "0050536cd41c0970bc26650c1fd8829c6188c76d61c0b9cda387326b6baa3e51",
+      "bytes": 5721
+    },
+    {
+      "public_path": "research/kgpt/notes/2026-11-22-observable-projections.md",
+      "sha256": "f2cf0f3534bdf1ac376dc3f18f54a71f8b86fcb2c3e144dc5ac0277a2b4b8235",
+      "bytes": 9488
+    },
+    {
+      "public_path": "research/kgpt/notes/2026-11-23-arithmetic-phase.md",
+      "sha256": "b29a386abe014bcfdfae20aee70b04320f7354449f62cf33cddc8cbde4f769a7",
+      "bytes": 3167
+    },
+    {
+      "public_path": "research/kgpt/tests/cyclic_generators.py",
+      "sha256": "d98e6b23b597195677e87c8ea56dcdece779328fa015134e14cc470a03925b6a",
+      "bytes": 3837
+    },
+    {
+      "public_path": "research/kgpt/tests/kgpt_intrinsic_projection_p17_p21_tests.py",
+      "sha256": "a349d2c26beff36684eeab2301aec7bf201c241454642466002113d695ffea75",
+      "bytes": 6098
+    },
+    {
+      "public_path": "research/kgpt/tests/test_phase_classification_p42_p45.py",
+      "sha256": "3e4a8b1a7e582857deacb7500fb116fdc3b16fdab33dfef9d8703941f06e4c7b",
+      "bytes": 1900
+    },
+    {
+      "public_path": "research/kgpt/history/2026-05-03-v1.4-archive-manifest.json",
+      "sha256": "b12b21d4de0d236d0206ff4f6b24f6af00054bb0a3679924dacb389d4ef41d66",
+      "bytes": 3341
+    }
+  ]
+}
